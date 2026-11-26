@@ -1124,16 +1124,23 @@ function drawStarter(){
   TX('← → 选择　A 确定　B 返回', 14, 27, INK2, 7);
   const list = [[252,'木守宫','grass','#78c850'],[255,'火稚鸡','fire','#f08030'],[258,'水跃鱼','water','#6890f0']];
   list.forEach((it, i) => {
-    const x = 14 + i * 74, y = 52, sel = starterSel === i;
+    const x = 14 + i * 74, y = 54, sel = starterSel === i;
     if(sel){
       P(x - 2, y - 2, 68, 88, '#ffd76e', '#c58b00', 4);
-      P(x, y, 64, 84, '#fffdf2', '#5b6b8a', 3);
+      P(x, y, 64, 82, '#fffdf2', '#5b6b8a', 3);
     } else {
-      LP(x, y, 64, 84, '#8fa3c0');
+      LP(x, y, 64, 82, '#8fa3c0');
     }
-    TX(it[1], x + 32, y + 7, INK, 10, 'center', true);
-    TX(TYPE_ZH[it[2]], x + 32, y + 21, it[3], 7, 'center');
-    if(sel){ TX('选择', x + 32, y + 58, '#c58b00', 9, 'center', true); }
+    TX(it[1], x + 32, y + 5, INK, 10, 'center', true);
+    TX(TYPE_ZH[it[2]], x + 32, y + 18, it[3], 7, 'center');
+    const sp = spriteFor(it[0]);
+    if(sp && sp.f.complete && sp.f.naturalWidth){
+      uctx.drawImage(sp.f, (x + 4) * S, (y + 26) * S, 56 * S, 56 * S);
+    } else {
+      uctx.fillStyle = 'rgba(0,0,0,.06)'; uctx.fillRect((x + 6) * S, (y + 28) * S, 52 * S, 52 * S);
+      TX('加载中…', x + 32, y + 50, INK2, 7, 'center');
+    }
+    if(sel){ P(x + 16, y + 68, 32, 11, 'rgba(255,215,110,.95)', '#c58b00', 3); TX('选择', x + 32, y + 70, '#7a4a00', 7, 'center', true); }
   });
   TX('提示：进入冒险后可在菜单查看图鉴与队伍', 120, 146, 'rgba(255,255,255,.45)', 7, 'center');
 }
